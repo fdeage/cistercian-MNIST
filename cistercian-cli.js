@@ -14,7 +14,7 @@ function gaussianRandom(mean = 0, stdev = 1) {
     return mean + stdev * randStdNormal;
 }
 
-function drawThickLine(png, x1, y1, x2, y2, addNoise = false) {
+function drawThickLine(png, x1, y1, x2, y2) {
     const dx = Math.abs(x2 - x1);
     const dy = Math.abs(y2 - y1);
     const sx = (x1 < x2) ? 1 : -1;
@@ -22,14 +22,14 @@ function drawThickLine(png, x1, y1, x2, y2, addNoise = false) {
     let err = dx - dy;
 
     // Add some randomness to simulate handwritten variation
-    const noiseAmount = addNoise ? THICKNESS * 0.2 : 0;
+    const noiseAmount = THICKNESS * 0.2;
 
     while(true) {
         // Draw a slightly thicker line with variation
         for (let offsetX = -Math.floor(THICKNESS/2); offsetX <= Math.floor(THICKNESS/2); offsetX++) {
             for (let offsetY = -Math.floor(THICKNESS/2); offsetY <= Math.floor(THICKNESS/2); offsetY++) {
-                const noiseX = addNoise ? gaussianRandom(0, noiseAmount) : 0;
-                const noiseY = addNoise ? gaussianRandom(0, noiseAmount) : 0;
+                const noiseX = gaussianRandom(0, noiseAmount);
+                const noiseY = gaussianRandom(0, noiseAmount);
                 const drawX = x1 + offsetX + Math.round(noiseX);
                 const drawY = y1 + offsetY + Math.round(noiseY);
 
@@ -71,8 +71,8 @@ function drawCistercianNumber(num) {
         return null;
     }
 
-    // ALWAYS draw the middle vertical line with noise
-    drawThickLine(png, 50, 10, 50, 90, true);
+    // ALWAYS draw the middle vertical line
+    drawThickLine(png, 50, 10, 50, 90);
 
     let stringNum = Math.abs(num).toString();
     stringNum = stringNum.padStart(4, "0");
