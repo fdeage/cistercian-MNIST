@@ -71,6 +71,51 @@ function drawCistercianNumber(num) {
         return null;
     }
 
+    // Coordinate arrays (copied from original implementation)
+    const numbers = [
+        [ /* ones */
+            [[50,10],[70,10]],
+            [[50,30],[70,30]],
+            [[50,10],[70,30]],
+            [[50,30],[70,10]],
+            [[50,10],[70,10],[50,30]],
+            [[70,10],[70,30]],
+            [[50,10],[70,10],[70,30]],
+            [[50,30],[70,30],[70,10]],
+            [[50,10],[70,10],[70,30],[50,30]]
+        ],[ /* tens */
+            [[50,10],[30,10]],
+            [[50,30],[30,30]],
+            [[50,10],[30,30]],
+            [[50,30],[30,10]],
+            [[50,10],[30,10],[50,30]],
+            [[30,10],[30,30]],
+            [[50,10],[30,10],[30,30]],
+            [[50,30],[30,30],[30,10]],
+            [[50,10],[30,10],[30,30],[50,30]]
+        ],[ /* hundreds  */
+            [[50,90],[70,90]],
+            [[50,70],[70,70]],
+            [[50,90],[70,70]],
+            [[50,70],[70,90]],
+            [[50,90],[70,90],[50,70]],
+            [[70,90],[70,70]],
+            [[50,90],[70,90],[70,70]],
+            [[50,70],[70,70],[70,90]],
+            [[50,90],[70,90],[70,70],[50,70]]
+        ],[ /* thousands */
+            [[50,90],[30,90]],
+            [[50,70],[30,70]],
+            [[50,90],[30,70]],
+            [[50,70],[30,90]],
+            [[50,90],[30,90],[50,70]],
+            [[30,90],[30,70]],
+            [[50,90],[30,90],[30,70]],
+            [[50,70],[30,70],[30,90]],
+            [[50,90],[30,90],[30,70],[50,70]]
+        ]
+    ];
+
     // ALWAYS draw the middle vertical line
     drawThickLine(png, 50, 10, 50, 90);
 
@@ -82,109 +127,17 @@ function drawCistercianNumber(num) {
         drawThickLine(png, 30, 50, 70, 50);
     }
 
-    // Draw the number - use direct coordinate translation
+    // Draw the number
     for(let i = 3; i >= 0; i--) {
         const digit = parseInt(stringNum.charAt(3-i));
 
-        switch(digit) {
-            case 1: // Top
-                if (i === 0) drawThickLine(png, 50, 10, 70, 10);
-                if (i === 1) drawThickLine(png, 50, 10, 30, 10);
-                if (i === 2) drawThickLine(png, 50, 90, 70, 90);
-                if (i === 3) drawThickLine(png, 50, 90, 30, 90);
-                break;
-            case 2: // Middle
-                if (i === 0) drawThickLine(png, 50, 30, 70, 30);
-                if (i === 1) drawThickLine(png, 50, 30, 30, 30);
-                if (i === 2) drawThickLine(png, 50, 70, 70, 70);
-                if (i === 3) drawThickLine(png, 50, 70, 30, 70);
-                break;
-            case 3: // Diagonal to top
-                if (i === 0) drawThickLine(png, 50, 10, 70, 30);
-                if (i === 1) drawThickLine(png, 50, 10, 30, 30);
-                if (i === 2) drawThickLine(png, 50, 90, 70, 70);
-                if (i === 3) drawThickLine(png, 50, 90, 30, 70);
-                break;
-            case 4: // Diagonal to bottom
-                if (i === 0) drawThickLine(png, 50, 30, 70, 10);
-                if (i === 1) drawThickLine(png, 50, 30, 30, 10);
-                if (i === 2) drawThickLine(png, 50, 70, 70, 90);
-                if (i === 3) drawThickLine(png, 50, 70, 30, 90);
-                break;
-            case 5: // Vertical line with one segment
-                if (i === 0) {
-                    drawThickLine(png, 50, 10, 70, 10);
-                    drawThickLine(png, 50, 10, 50, 30);
-                }
-                if (i === 1) {
-                    drawThickLine(png, 50, 10, 30, 10);
-                    drawThickLine(png, 50, 10, 50, 30);
-                }
-                if (i === 2) {
-                    drawThickLine(png, 50, 90, 70, 90);
-                    drawThickLine(png, 50, 90, 50, 70);
-                }
-                if (i === 3) {
-                    drawThickLine(png, 50, 90, 30, 90);
-                    drawThickLine(png, 50, 90, 50, 70);
-                }
-                break;
-            case 6: // Right side vertical line
-                if (i === 0) drawThickLine(png, 70, 10, 70, 30);
-                if (i === 1) drawThickLine(png, 30, 10, 30, 30);
-                if (i === 2) drawThickLine(png, 70, 90, 70, 70);
-                if (i === 3) drawThickLine(png, 30, 90, 30, 70);
-                break;
-            case 7: // Top segment with right vertical
-                if (i === 0) {
-                    drawThickLine(png, 50, 10, 70, 10);
-                    drawThickLine(png, 50, 10, 70, 30);
-                }
-                if (i === 1) {
-                    drawThickLine(png, 50, 10, 30, 10);
-                    drawThickLine(png, 50, 10, 30, 30);
-                }
-                if (i === 2) {
-                    drawThickLine(png, 50, 90, 70, 90);
-                    drawThickLine(png, 50, 90, 70, 70);
-                }
-                if (i === 3) {
-                    drawThickLine(png, 50, 90, 30, 90);
-                    drawThickLine(png, 50, 90, 30, 70);
-                }
-                break;
-            case 8: // Bottom segment
-                if (i === 0) drawThickLine(png, 50, 30, 70, 30);
-                if (i === 1) drawThickLine(png, 50, 30, 30, 30);
-                if (i === 2) drawThickLine(png, 50, 70, 70, 70);
-                if (i === 3) drawThickLine(png, 50, 70, 30, 70);
-                break;
-            case 9: // Full square
-                if (i === 0) {
-                    drawThickLine(png, 50, 10, 70, 10);
-                    drawThickLine(png, 50, 30, 70, 30);
-                    drawThickLine(png, 50, 10, 50, 30);
-                    drawThickLine(png, 70, 10, 70, 30);
-                }
-                if (i === 1) {
-                    drawThickLine(png, 50, 10, 30, 10);
-                    drawThickLine(png, 50, 30, 30, 30);
-                    drawThickLine(png, 50, 10, 50, 30);
-                    drawThickLine(png, 30, 10, 30, 30);
-                }
-                if (i === 2) {
-                    drawThickLine(png, 50, 90, 70, 90);
-                    drawThickLine(png, 50, 70, 70, 70);
-                    drawThickLine(png, 50, 90, 50, 70);
-                    drawThickLine(png, 70, 90, 70, 70);
-                }
-                if (i === 3) {
-                    drawThickLine(png, 50, 90, 30, 90);
-                    drawThickLine(png, 50, 70, 30, 70);
-                    drawThickLine(png, 50, 90, 50, 70);
-                    drawThickLine(png, 30, 90, 30, 70);
-                }
-                break;
+        if(digit === 0) continue;
+
+        const coords = numbers[i][digit-1];
+        drawThickLine(png, coords[0][0], coords[0][1], coords[1][0], coords[1][1]);
+
+        for(let j = 2; j < coords.length; j++) {
+            drawThickLine(png, coords[j-1][0], coords[j-1][1], coords[j][0], coords[j][1]);
         }
     }
 
