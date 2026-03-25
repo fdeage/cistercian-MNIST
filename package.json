@@ -1,7 +1,0 @@
-{
-  "name": "cistercian-numeral-generator",
-  "version": "1.0.0",
-  "dependencies": {
-    "pngjs": "^7.0.0"
-  }
-}
